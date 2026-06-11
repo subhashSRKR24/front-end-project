@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jessica Taylor — Health Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">Tech.Care</div>
+      </div>
+      <div class="patient-list" id="patient-list"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="section-panel">
+        <div class="panel-head">
+          <h3>Diagnosis History</h3>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-box card-surface">
+            <canvas id="bpChart" height="220"></canvas>
+          </div>
+          <div class="chart-info card-surface" id="bp-stats"></div>
+        </div>
+
+        <div class="vitals-row">
+          <div class="vital-card card-blue">
+            <div class="vital-icon">🫁</div>
+            <div class="vital-body">
+              <div class="vital-title">Respiratory Rate</div>
+              <div class="vital-value" id="respiratory-value">-- bpm</div>
+              <div class="vital-note">Normal</div>
+            </div>
+          </div>
+
+          <div class="vital-card card-pink">
+            <div class="vital-icon">🌡️</div>
+            <div class="vital-body">
+              <div class="vital-title">Temperature</div>
+              <div class="vital-value" id="temperature-value">-- °F</div>
+              <div class="vital-note">Normal</div>
+            </div>
+          </div>
+
+          <div class="vital-card card-green">
+            <div class="vital-icon">❤️</div>
+            <div class="vital-body">
+              <div class="vital-title">Heart Rate</div>
+              <div class="vital-value" id="heart-rate-value">-- bpm</div>
+              <div class="vital-note">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagnostic-section card-surface">
+          <h4>Diagnostic List</h4>
+          <div id="diagnostics"></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="profile-card card-surface">
+        <img id="profile-picture" src="" alt="profile" class="profile-avatar">
+        <h3 id="patient-name">Jessica Taylor</h3>
+        <div id="patient-meta" class="text-muted">DOB · Gender · Phone</div>
+
+        <div class="info-grid">
+          <div class="info-item"><strong>Date Of Birth</strong><div id="dob">—</div></div>
+          <div class="info-item"><strong>Gender</strong><div id="gender">—</div></div>
+          <div class="info-item"><strong>Contact</strong><div id="phone">—</div></div>
+          <div class="info-item"><strong>Emergency</strong><div id="emergency">—</div></div>
+          <div class="info-item"><strong>Insurance</strong><div id="insurance">—</div></div>
+        </div>
+
+        <button class="btn-primary">Show All Information</button>
+      </div>
+
+      <div class="labs-card card-surface">
+        <h4>Lab Results</h4>
+        <ul id="lab-results"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

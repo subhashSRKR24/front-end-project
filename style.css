@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --bg:#f6f8fb;
+  --panel:#ffffff;
+  --muted:#6b7a86;
+  --accent:#06d6a0;
+  --text:#072635;
+  --pink:#ffe9ef;
+  --blue:#e9f5ff;
+  --mint:#e8fff7;
+  --card-radius:16px;
+  --shadow:0 10px 30px rgba(18,24,46,0.06);
+}
+
+* { box-sizing:border-box; }
+html, body {
+  height:100%;
+  margin:0;
+  font-family:'Manrope', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Layout */
+.layout {
+  display:grid;
+  grid-template-columns:260px 1fr 320px;
+  gap:24px;
+  padding:28px;
+  align-items:start;
+  max-width:1400px;
+  margin:0 auto;
+}
+
+/* Sidebar (Left) */
+.sidebar {
+  position:relative;
+  height:calc(100vh - 56px);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.brand-box {
+  background:var(--panel);
+  border-radius:var(--card-radius);
+  padding:16px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:#0f172a;
+}
+
+.patient-list {
+  overflow:auto;
+  background:var(--panel);
+  border-radius:var(--card-radius);
+  box-shadow:var(--shadow);
+  padding:8px;
+}
+
+.patient-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  border-radius:10px;
+  margin:6px 4px;
+  cursor:pointer;
+  font-weight:600;
+  color:var(--text);
+}
+.patient-item img {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+.patient-item .meta {
+  font-size:13px;
+  color:var(--muted);
+  font-weight:500;
+}
+.patient-item.active {
+  background:#e9fff6;
+  border-left:4px solid var(--accent);
+}
+
+/* Main Section */
+.main-content { min-height:200px; }
+
+.section-panel {
+  background:var(--panel);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.panel-head h3 {
+  margin:0 0 12px;
+  font-size:18px;
+  font-weight:700;
+}
+
+/* Chart section */
+.chart-row {
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+.chart-box {
+  flex:1;
+  padding:16px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fbfdff,#ffffff);
+}
+.chart-info {
+  width:220px;
+  padding:16px;
+  border-radius:12px;
+  background:#fbfbff;
+}
+
+.chart-info .stat {
+  margin-bottom:16px;
+}
+.chart-info .stat .label {
+  font-weight:700;
+  color:#e66e89;
+}
+.chart-info .stat .value {
+  font-size:24px;
+  font-weight:800;
+  margin-top:6px;
+}
+
+/* Vital Cards */
+.vitals-row {
+  display:flex;
+  gap:16px;
+  margin-top:18px;
+}
+.vital-card {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:16px;
+  border-radius:14px;
+  flex:1;
+  box-shadow:var(--shadow);
+}
+.vital-icon {
+  font-size:28px;
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.04);
+}
+.vital-body { flex:1; text-align:left; }
+.vital-title {
+  font-weight:700;
+  font-size:13px;
+  color:var(--muted);
+}
+.vital-value {
+  font-size:20px;
+  font-weight:800;
+  margin-top:6px;
+}
+
+.card-blue { background:var(--blue); }
+.card-pink { background:var(--pink); }
+.card-green { background:var(--mint); }
+
+/* Diagnostics */
+.diagnostic-section {
+  margin-top:20px;
+  padding:12px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+}
+.diagnostic-section h4 {
+  margin:0 0 10px;
+  font-size:16px;
+}
+#diagnostics .diag-item {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid #f0f3f7;
+}
+#diagnostics .diag-item:last-child {
+  border-bottom:none;
+}
+
+/* Right Sidebar */
+.sidebar-right {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.card-surface {
+  background:var(--panel);
+  border-radius:var(--card-radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+/* Profile */
+.profile-card { text-align:center; }
+
+.profile-avatar {
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #fff;
+  margin-top:-56px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.08);
+}
+
+.profile-card h3 {
+  margin:12px 0 4px;
+  font-size:18px;
+}
+.text-muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.info-grid {
+  margin-top:12px;
+  text-align:left;
+}
+.info-item {
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-top:1px dashed #f0f4f7;
+}
+
+/* Buttons */
+.btn-primary {
+  display:inline-block;
+  margin-top:14px;
+  background:var(--accent);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:28px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* Labs */
+.labs-card ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.labs-card li {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 6px;
+  border-radius:8px;
+  margin-bottom:8px;
+  background:#fff;
+  border:1px solid #f3f5f7;
+}
+
+/* Responsive */
+@media (max-width:1100px) {
+  .layout {
+    grid-template-columns:1fr;
+    padding:16px;
+  }
+  .sidebar { order:2; }
+  .sidebar-right { order:3; }
+  .main-content { order:1; }
+}
